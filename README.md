@@ -44,6 +44,14 @@ ln -s $DOTFILES/.npmrc ~/.npmrc
 ln -s $DOTFILES/.gitconfig ~/.gitconfig
 ```
 
+### Claude Code global instructions
+
+`claude/CLAUDE.md` holds my global instructions for Claude Code. Import it from `~/.claude/CLAUDE.md`, which should be a real file with nothing but imports:
+
+```md
+@~/workspace/github.com/zachlysobey/dotfiles/claude/CLAUDE.md
+```
+
 ### Claude Code rules
 
 `claude/rules/` holds my coding rules for Claude Code. Symlink each one into `~/.claude/rules`:
