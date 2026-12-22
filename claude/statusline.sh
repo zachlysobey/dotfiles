@@ -286,42 +286,6 @@ if [[ "$TOTAL_IN" -gt 0 ]]; then
     TOKEN_DISPLAY=" ${DIM}tok:${RST}${IN_K}"
 fi
 
-# Monthly spend from /api/oauth/usage (cached 300s)
-MONTHLY_DISPLAY=""
-USAGE_CACHE="$CACHE_DIR/monthly_usage"
-NOW=$(date +%s)
-CACHE_AGE=$(( NOW - $(stat -f %m "$USAGE_CACHE" 2>/dev/null || echo 0) ))
-
-if [[ ! -f "$USAGE_CACHE" ]] || [[ $CACHE_AGE -gt 300 ]]; then
-    SESSION_TOKEN=$(security find-generic-password -s "claude.ai" -w 2>/dev/null || true)
-    if [[ -n "$SESSION_TOKEN" ]]; then
-        USAGE_JSON=$(curl -sf --max-time 5 \
-            -H "Authorization: Bearer $SESSION_TOKEN" \
-            -H "Cookie: sessionKey=$SESSION_TOKEN" \
-            "https://claude.ai/api/oauth/usage" 2>/dev/null || echo "")
-        if echo "$USAGE_JSON" | jq -e '.extra_usage.monthly_limit' &>/dev/null; then
-            echo "$USAGE_JSON" > "$USAGE_CACHE"
-        fi
-    fi
-fi
-
-if [[ -f "$USAGE_CACHE" ]]; then
-    M_USED=$(jq -r '.extra_usage.used_credits // 0' "$USAGE_CACHE")
-    M_LIMIT=$(jq -r '.extra_usage.monthly_limit // 0' "$USAGE_CACHE")
-    M_UTIL=$(jq -r '.extra_usage.utilization // 0' "$USAGE_CACHE" | cut -d. -f1)
-
-    if [[ "$M_LIMIT" -gt 0 ]]; then
-        M_USED_D=$(awk "BEGIN {printf \"%.0f\", $M_USED / 100}")
-        M_LIMIT_D=$(awk "BEGIN {printf \"%.0f\", $M_LIMIT / 100}")
-
-        if [[ "$M_UTIL" -ge 90 ]]; then M_COLOR="$RED"
-        elif [[ "$M_UTIL" -ge 70 ]]; then M_COLOR="$YELLOW"
-        else M_COLOR="$GREEN"; fi
-
-        MONTHLY_DISPLAY=" ${DIM}|${RST} ${M_COLOR}Monthly: \$${M_USED_D}/${M_LIMIT_D} (${M_UTIL}%)${RST}"
-    fi
-fi
-
-LINE2="${CYAN}${BOLD}${MODEL}${RST} ${BAR_COLOR}${BAR}${RST} ${PCT}% ${DIM}|${RST} ${YELLOW}${COST_FMT}${RST} ${DIM}${TIME_FMT}${RST}${CHANGES}${CACHE_HIT}${MONTHLY_DISPLAY}"
+LINE2="${CYAN}${BOLD}${MODEL}${RST} ${BAR_COLOR}${BAR}${RST} ${PCT}% ${DIM}|${RST} ${YELLOW}${COST_FMT}${RST} ${DIM}${TIME_FMT}${RST}${CHANGES}${CACHE_HIT}"
 
 printf '%s\n' "$LINE2"
