@@ -55,6 +55,25 @@ ln -s "$(pwd)/claude/rules/js-and-ts.md" ~/.claude/rules/
 ln -s "$(pwd)/claude/rules/shell-scripting.md" ~/.claude/rules/
 ```
 
+### Claude Code status line
+
+`claude/statusline.sh` is my Claude Code status line. It needs `jq` and `gh`.
+
+```sh
+# from this repo
+ln -s "$(pwd)/claude/statusline.sh" ~/.claude/statusline.sh
+```
+
+Then point to it in `~/.claude/settings.json`:
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "$HOME/.claude/statusline.sh",
+  "padding": 1
+}
+```
+
 ### `oh-my-zsh`
 
 I use `zsh` with `oh-my-zsh` instead of bash
