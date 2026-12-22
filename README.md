@@ -28,16 +28,16 @@ I use homebrew to install some stuff.
 
 #### a sample of stuff I install with brew:
 
--   `brew install nvm`
-    - *maybe not best with brew anymore*
--   `brew install tree`
--   `brew install eza`
-    - *nicer `ls` and `tree`, used by my `treee` aliases*
--   `brew install bat`
-    - *`cat` with syntax highlighting*
--   `brew install glow`
-    - *renders markdown in the terminal*
--   `brew install thefuck`
+- `brew install nvm`
+  - *maybe not best with brew anymore*
+- `brew install tree`
+- `brew install eza`
+  - *nicer `ls` and `tree`, used by my `treee` aliases*
+- `brew install bat`
+  - *`cat` with syntax highlighting*
+- `brew install glow`
+  - *renders markdown in the terminal*
+- `brew install thefuck`
 
 ### Aliasing stuff to the home directory
 
