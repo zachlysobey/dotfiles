@@ -3,8 +3,8 @@ alias gg="clear; pwd; git status"
 alias ggg="git diff --cached"
 
 # Cursor
-alias c="cursor"
-alias c.="cursor ."
+alias c="code"
+alias c.="code ."
 
 # K8s
 alias k=kubectl
