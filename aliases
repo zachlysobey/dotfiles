@@ -11,3 +11,5 @@ alias k=kubectl
 
 # Tree
 alias treee="eza --tree --icons=always"
+alias treeee='eza --tree --icons=always -a --ignore-glob "node_modules|.omc|.git"'
+alias treeeee="eza --tree --icons=always -a"
