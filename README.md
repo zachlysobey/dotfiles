@@ -51,6 +51,7 @@ ln -s $DOTFILES/.gitconfig ~/.gitconfig
 ```sh
 # from this repo
 mkdir -p ~/.claude/rules
+ln -s "$(pwd)/claude/rules/js-and-ts.md" ~/.claude/rules/
 ln -s "$(pwd)/claude/rules/shell-scripting.md" ~/.claude/rules/
 ```
 
