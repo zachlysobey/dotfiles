@@ -44,6 +44,16 @@ ln -s $DOTFILES/.npmrc ~/.npmrc
 ln -s $DOTFILES/.gitconfig ~/.gitconfig
 ```
 
+### Claude Code rules
+
+`claude/rules/` holds my coding rules for Claude Code. Symlink each one into `~/.claude/rules`:
+
+```sh
+# from this repo
+mkdir -p ~/.claude/rules
+ln -s "$(pwd)/claude/rules/shell-scripting.md" ~/.claude/rules/
+```
+
 ### `oh-my-zsh`
 
 I use `zsh` with `oh-my-zsh` instead of bash
