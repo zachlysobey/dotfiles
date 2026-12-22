@@ -43,5 +43,3 @@ alias = ! git config --get-regexp ^alias\\. | sed -e s/^alias\\.// -e s/\\ /\\ =
 [core]
 	pager = less -FRX
 	excludesFile = ~/workspace/github.com/zachlysobey/dotfiles/.gitignore_global
-[init]
-	defaultBranch = master
