@@ -46,10 +46,10 @@ ln -s $DOTFILES/.gitconfig ~/.gitconfig
 
 ### Claude Code global instructions
 
-`claude/CLAUDE.md` holds my global instructions for Claude Code. Import it from `~/.claude/CLAUDE.md`, which should be a real file with nothing but imports:
+`claude/CLAUDE-includes.md` holds my global instructions for Claude Code. Import it from `~/.claude/CLAUDE.md`, which should be a real file with nothing but imports:
 
 ```md
-@~/workspace/github.com/zachlysobey/dotfiles/claude/CLAUDE.md
+@~/workspace/github.com/zachlysobey/dotfiles/claude/CLAUDE-includes.md
 ```
 
 ### Claude Code rules
