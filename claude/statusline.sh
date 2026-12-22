@@ -14,8 +14,6 @@ COST=$(echo "$INPUT" | jq -r '.cost.total_cost_usd // 0')
 DURATION_MS=$(echo "$INPUT" | jq -r '.cost.total_duration_ms // 0')
 LINES_ADDED=$(echo "$INPUT" | jq -r '.cost.total_lines_added // 0')
 LINES_REMOVED=$(echo "$INPUT" | jq -r '.cost.total_lines_removed // 0')
-TOTAL_IN=$(echo "$INPUT" | jq -r '.context_window.total_input_tokens // 0')
-TOTAL_OUT=$(echo "$INPUT" | jq -r '.context_window.total_output_tokens // 0')
 CACHE_READ=$(echo "$INPUT" | jq -r '.context_window.current_usage.cache_read_input_tokens // 0')
 CACHE_CREATE=$(echo "$INPUT" | jq -r '.context_window.current_usage.cache_creation_input_tokens // 0')
 
@@ -117,19 +115,6 @@ if [[ "$CACHE_READ" -gt 0 || "$CACHE_CREATE" -gt 0 ]]; then
         CACHE_PCT=$((CACHE_READ * 100 / CACHE_TOTAL))
         CACHE_HIT=" ${DIM}cache:${RST}${CACHE_PCT}%"
     fi
-fi
-
-# Token count (compact)
-TOKEN_DISPLAY=""
-if [[ "$TOTAL_IN" -gt 0 ]]; then
-    if [[ "$TOTAL_IN" -ge 1000000 ]]; then
-        IN_K="$((TOTAL_IN / 1000))k"
-    elif [[ "$TOTAL_IN" -ge 1000 ]]; then
-        IN_K="$((TOTAL_IN / 1000))k"
-    else
-        IN_K="$TOTAL_IN"
-    fi
-    TOKEN_DISPLAY=" ${DIM}tok:${RST}${IN_K}"
 fi
 
 LINE2="${CYAN}${BOLD}${MODEL}${RST} ${BAR_COLOR}${BAR}${RST} ${PCT}% ${DIM}|${RST} ${YELLOW}${COST_FMT}${RST} ${DIM}${TIME_FMT}${RST}${CHANGES}${CACHE_HIT}"
