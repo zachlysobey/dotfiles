@@ -116,17 +116,6 @@ gh-add-upstream() {
   fi
 }
 
-git-fswitch() {
-  local branch
-  branch=$(git branch --all --format="%(refname:short)" | fzf --height 40% --layout=reverse \
-    --preview 'git log --oneline --graph --color=always --pretty="format:%C(auto)%h %s %C(green)(%cr)" {} | head -n 10')
-
-  if [[ -n "$branch" ]]; then
-    git switch "$branch"
-  fi
-}
-export -f git-fswitch
-
 lgx() {
   git log -n 20 --abbrev-commit --date=relative \
     --color=always \
